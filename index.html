@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ropa Naftowa i Paliwa - Prezentacja Chemiczna</title>
+    <style>
+        :root {
+            --primary: #2c3e50;
+            --secondary: #16a085;
+            --accent: #e74c3c;
+            --bg-dark: #1a1a1a;
+            --text-light: #ecf0f1;
+            --text-dark: #2c3e50;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            display: flex;
+            background-color: var(--bg-dark);
+            color: var(--text-light);
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        /* Panel boczny - Nawigacja */
+        #sidebar {
+            width: 300px;
+            background-color: #111;
+            border-right: 2px solid var(--secondary);
+            display: flex;
+            flex-direction: column;
+            padding: 20px;
+            justify-content: space-between;
+        }
+
+        #sidebar h2 {
+            font-size: 1.2rem;
+            color: var(--secondary);
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+
+        .menu-list {
+            list-style: none;
+        }
+
+        .menu-item {
+            padding: 12px;
+            margin-bottom: 8px;
+            background: #222;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 0.95rem;
+        }
+
+        .menu-item:hover, .menu-item.active {
+            background-color: var(--secondary);
+            color: white;
+            transform: translateX(5px);
+        }
+
+        /* Kontener Prezentacji */
+        #presentation-container {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            position: relative;
+            background: radial-gradient(circle, #2c3e50 0%, #0f171e 100%);
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: calc(100% - 70px);
+            padding: 60px;
+            opacity: 0;
+            transform: scale(0.95);
+            transition: opacity 0.5s ease, transform 0.5s ease;
+            pointer-events: none;
+            overflow-y: auto;
+        }
+
+        .slide.active {
+            opacity: 1;
+            transform: scale(1);
+            pointer-events: auto;
+        }
+
+        /* Style Slajdów */
+        h1.slide-title {
+            font-size: 2.8rem;
+            color: var(--secondary);
+            margin-bottom: 30px;
+            border-bottom: 3px solid var(--secondary);
+            padding-bottom: 10px;
+        }
+
+        .slide-content {
+            font-size: 1.2rem;
+            line-height: 1.8;
+        }
+
+        .highlight {
+            color: #f1c40f;
+            font-weight: bold;
+        }
+
+        /* Reakcje chemiczne i wzory */
+        .formula-box {
+            background: rgba(0, 0, 0, 0.4);
+            border-left: 5px solid var(--accent);
+            padding: 15px;
+            margin: 20px 0;
+            font-family: 'Courier New', Courier, monospace;
+            font-size: 1.3rem;
+            color: #55efc4;
+            border-radius: 0 5px 5px 0;
+        }
+
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 30px;
+            margin-top: 20px;
+        }
+
+        .card {
+            background: rgba(255, 255, 255, 0.05);
+            padding: 20px;
+            border-radius: 8px;
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .card h3 {
+            color: var(--secondary);
+            margin-bottom: 10px;
+        }
+
+        /* Dolny panel kontrolny */
+        #controls {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 70px;
+            background: #111;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 40px;
+            border-top: 1px solid #333;
+        }
+
+        .nav-btn {
+            background: var(--secondary);
+            color: white;
+            border: none;
+            padding: 10px 25px;
+            font-size: 1rem;
+            border-radius: 4px;
+            cursor: pointer;
+            transition: background 0.2s;
+        }
+
+        .nav-btn:hover {
+            background: #117a65;
+        }
+
+        #slide-indicator {
+            font-size: 1.1rem;
+            letter-spacing: 2px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- PANEL BOCZNY -->
+    <div id="sidebar">
+        <div>
+            <h2>Chemia</h2>
+            <ul class="menu-list">
+                <li class="menu-item active" onclick="goToSlide(0)">1. Tytuł i Wstęp</li>
+                <li class="menu-item" onclick="goToSlide(1)">2. Węglowodory - Podział</li>
+                <li class="menu-item" onclick="goToSlide(2)">3. Alkeny i ich Reakcje</li>
+                <li class="menu-item" onclick="goToSlide(3)">4. Ropa Naftowa</li>
+                <li class="menu-item" onclick="goToSlide(4)">5. Gatunki Paliw</li>
+                <li class="menu-item" onclick="goToSlide(5)">6. Właściwości Chemiczne</li>
+                <li class="menu-item" onclick="goToSlide(6)">7. Podsumowanie</li>
+            </ul>
+        </div>
+        <div style="font-size: 0.8rem; color: #555; text-align: center;">
+            Użyj strzałek &larr; &rarr; do zmiany slajdów
+        </div>
+    </div>
+
+    <!-- KONTENER PREZENTACJI -->
+    <div id="presentation-container">
+        
+        <!-- SLAJD 1: TYTUŁ -->
+        <div class="slide active">
+            <h1 class="slide-title" style="margin-top: 100px; font-size: 3.5rem;">Chemia Paliw i Węglowodorów</h1>
+            <div class="slide-content">
+                <p style="font-size: 1.5rem; margin-bottom: 20px;">Temat: <span class="highlight">Ropa naftowa, właściwości paliw oraz reakcje alkenów.</span></p>
+                
+                <div class="card" style="margin-top: 50px; background: rgba(22, 160, 133, 0.1);">
+                    <strong>Cel lekcji:</strong> Zrozumienie składu ropy naftowej, procesów jej przetwarzania, klasyfikacji paliw silnikowych oraz mechanizmów reakcji chemicznych węglowodorów nienasyconych.
+                </div>
+            </div>
+        </div>
+
+        <!-- SLAJD 2: WĘGLOWODORY -->
+        <div class="slide">
+            <h1 class="slide-title">1. Węglowodory w Chemii Organicznej</h1>
+            <div class="slide-content">
+                <p>Węglowodory to związki organiczne składające się wyłącznie z atomów <span class="highlight">węgla (C)</span> i <span class="highlight">wodoru (H)</span>. Stanowią główny składnik ropy naftowej.</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Węglowodory Nasycone (Alkany)</h3>
+                        <p>Posiadają wyłącznie wiązania pojedyncze C-C.</p>
+                        <p>Wzór ogólny: <strong>C<sub>n</sub>H<sub>2n+2</sub></strong></p>
+                        <p>Są mało reaktywne chemicznie w temperaturze pokojowej.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Węglowodory Nienasycone (Alkeny)</h3>
+                        <p>Posiadają jedno wiązanie podwójne C=C.</p>
+                        <p>Wzór ogólny: <strong>C<sub>n</sub>H<sub>2n</sub></strong></p>
+                        <p>Charakteryzują się wysoką reaktywnością chemiczną.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- SLAJD 3: REAKCJE ALKENÓW -->
+       <div class="slide">
+            <h1 class="slide-title">2. Alkeny - Reakcje Chemiczne</h1>
+            <div class="slide-content">
+                <p>Obecność wiązania podwójnego (wiązanie typu &pi;) sprawia, że alkeny łatwo ulegają reakcjom <span class="highlight">addycji (przyłączenia)</span>, podczas których wiązanie podwójne pęka.</p>
+                
+                <h3>A. Reakcja uwodornienia (addycja H<sub>2</sub>)</h3>
+                <div class="formula-box">
+                    CH<sub>2</sub>=CH<sub>2</sub> + H<sub>2</sub> &rarr; CH<sub>3</sub>-CH<sub>3</sub> (Etan)
+                </div>
+
+                <h3>B. Reakcja halogenowania (addycja bromu - próba kontrolna)</h3>
+                <p>Służy do wykrywania wiązań nienasyconych (następuje <span class="highlight">odbarwienie wody bromowej</span>):</p>
+                <div class="formula-box">
+                    CH<sub>2</sub>=CH<sub>2</sub> + Br<sub>2</sub> &rarr; CH<sub>2</sub>Br-CH<sub>2</sub>Br (1,2-dibromoetan)
+                </div>
+
+                <h3>C. Reakcja polimeryzacji</h3>
+                <div class="formula-box">
+                    n CH<sub>2</sub>=CH<sub>2</sub> &rarr; [-CH<sub>2</sub>-CH<sub>2</sub>-]<sub>n</sub> (Polietylen)
+                </div>
+            </div>
+        </div>
+
+        <!-- SLAJD 4: ROPA NAFTOWA -->
+        <div class="slide">
+            <h1 class="slide-title">3. Ropa Naftowa (Ciekłe Złoto)</h1>
+            <div class="slide-content">
+                <p>Ropa naftowa to ciemnobrunatna, gęsta ciecz o charakterystycznym zapachu, będąca mieszaniną tysięcy stałych, ciekłych i gazowych węglowodorów.</p>
+                
+                <div class="grid-2">
+                    <div class="card">
+                        <h3>Destylacja Frakcyjna</h3>
+                        <p>Proces fizyczny polegający na rozdzieleniu składników ropy naftowej na podstawie różnicy ich <span class="highlight">temperatur wrzenia</span>.</p>
+                    </div>
+                    <div class="card">
+                        <h3>Główne frakcje ropy:</h3>
+                        <ul>
+                            <li><strong>Gazy rafineryjne</strong> (metan, etan, propan-butan)</li>
+                            <li><strong>Benzyny</strong> (temp. wrzenia 30-200°C)</li>
+                            <li><strong>Nafty i oleje napędowe</strong> (Diesel)</li>
+                            <li><strong>Mazut</strong> (pozostałość destylacyjna)</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+<!-- SLAJD 5: GATUNKI PALIW -->
+<div class="slide">
+    <h1 class="slide-title">4. Gatunki Paliw Silnikowych</h1>
+    <div class="slide-content">
+        <p>Paliwa ciekłe klasyfikujemy ze względu na przeznaczenie oraz parametry fizykochemiczne:</p>
+        <div class="grid-2">
+            <div class="card">
+                <h3>1. Benzyna silnikowa</h3>
+                <p>Stosowana w silnikach z zapłonem iskrowym. Składa się z węglowodorów o liczbie atomów węgla od <span class="highlight">C5 do C12</span>.</p>
+                <p style="margin-top: 10px;"><strong>Główny parametr jakościowy:</strong> Liczba Oktanowa (LO) - odporność na spalanie stukowe.</p>
+            </div>
+            <div class="card">
+                <h3>2. Olej napędowy (Diesel)</h3>
+                <p>Stosowany w silnikach z zapłonem samoczynnym. Zawiera cięższe frakcje (<span class="highlight">C12 do C20</span>).</p>
+                <p style="margin-top: 10px;"><strong>Główny parametr jakościowy:</strong> Liczba Cetanowa (LC) - zdolność paliwa do samorzutnego zapłonu.</p>
+            </div>
+        </div>
+        <div class="card" style="margin-top: 20px;">
+            <h3>3. Paliwa Alternatywne i LPG</h3>
+            <p>Mieszanina propanu i butanu (LPG) oraz biopaliwa (estry metylowe kwasów tłuszczowych - FAME dodawane do Diesla).</p>
+        </div>
+    </div>
+</div>
+
+<!-- SLAJD 6: WŁAŚCIWOŚCI CHEMICZNE -->
+<div class="slide">
+    <h1 class="slide-title">5. Właściwości Chemiczne Paliw</h1>
+    <div class="slide-content">
+        <p>Podstawową właściwością chemiczną wszystkich paliw jest ich <span class="highlight">palność</span>, czyli reakcja gwałtownego utleniania (spalania) z wydzieleniem energii egzotermicznej.</p>
+        
+        <h3 style="margin-top: 20px;">Typy reakcji spalania (na przykładzie oktanu C<sub>8</sub>H<sub>18</sub>):</h3>
+        
+        <p style="margin-top: 15px;"><strong>1. Spalanie całkowite</strong> (przy nieograniczonym dostępie tlenu - najbardziej pożądane):</p>
+        <div class="formula-box">2 C<sub>8</sub>H<sub>18</sub> + 25 O<sub>2</sub> &rarr; 16 CO<sub>2</sub> + 18 H<sub>2</sub>O + energia</div>
+        
+        <p><strong>2. Spalanie niecałkowite</strong> (przy niedoborze tlenu - powstaje toksyczny czad):</p>
+        <div class="formula-box">2 C<sub>8</sub>H<sub>18</sub> + 17 O<sub>2</sub> &rarr; 16 CO + 18 H<sub>2</sub>O</div>
+        
+        <p><strong>3. Spalanie niecałkowite do sadzy:</strong></p>
+        <div class="formula-box">2 C<sub>8</sub>H<sub>18</sub> + 9 O<sub>2</sub> &rarr; 16 C + 18 H<sub>2</sub>O</div>
+    </div>
+</div>
+
+<!-- SLAJD 7: PODSUMOWANIE -->
+<div class="slide">
+    <h1 class="slide-title">Podsumowanie </h1>
+    <div class="slide-content">
+        <div class="card">
+            <h3>Podsumowanie</h3>
+            <ul style="margin-left: 20px; margin-top: 10px; line-height: 2;">
+                <li>Ropę naftową rozdzielamy za pomocą <span class="highlight">destylacji frakcyjnej</span>.</li>
+                <li>Alkeny odbarwiają <span class="highlight">wodę bromową</span> w wyniku reakcji addycji.</li>
+                <li>Jakość benzyny określa <span class="highlight">liczba oktanowa</span>, a Diesla <span class="highlight">liczba cetanowa</span>.</li>
+                <li>Produktem bezpiecznego spalania całkowitego jest <strong>CO<sub>2</sub></strong>, a niecałkowitego trujący <strong>CO</strong> lub sadza (<strong>C</strong>).</li>
+            </ul>
+        </div>
+        <div class="card" style="margin-top: 30px; text-align: center; background: rgba(22, 160, 133, 0.2); border: 2px solid var(--secondary);">
+            <h2 style="color: #fff;">Dziękuję za uwagę! </h2>
+        </div>
+    </div>
+</div>
+
+</div> <!-- KONTENER PREZENTACJI (DO ZAMKNIĘCIA #presentation-container) -->
+
+<!-- DOLNY PANEL KONTROLNY -->
+<div id="controls">
+    <button class="nav-btn" onclick="prevSlide()">Poprzedni</button>
+    <div id="slide-indicator">Slajd: <span id="current-slide">1</span> / 7</div>
+    <button class="nav-btn" onclick="nextSlide()">Następny</button>
+</div>
+
+<script>
+    let currentSlideIdx = 0;
+    
+    // Sprawdzenie pobierania elementów po załadowaniu DOM
+    document.addEventListener("DOMContentLoaded", function() {
+        updatePresentation();
+    });
+
+    function updatePresentation() {
+        const slides = document.querySelectorAll('.slide');
+        const menuItems = document.querySelectorAll('.menu-item');
+        const currentSlideTxt = document.getElementById('current-slide');
+
+        if (slides.length === 0) return;
+
+        slides.forEach((slide, idx) => {
+            if(idx === currentSlideIdx) {
+                slide.classList.add('active');
+                slide.style.opacity = "1";
+                slide.style.transform = "scale(1)";
+                slide.style.pointerEvents = "auto";
+            } else {
+                slide.classList.remove('active');
+                slide.style.opacity = "0";
+                slide.style.transform = "scale(0.95)";
+                slide.style.pointerEvents = "none";
+            }
+        });
+
+        menuItems.forEach((item, idx) => {
+            if(idx === currentSlideIdx) {
+                item.classList.add('active');
+            } else {
+                item.classList.remove('active');
+            }
+        });
+
+        if(currentSlideTxt) {
+            currentSlideTxt.textContent = currentSlideIdx + 1;
+        }
+    }
+
+    function goToSlide(idx) {
+        const slides = document.querySelectorAll('.slide');
+        if(idx >= 0 && idx < slides.length) {
+            currentSlideIdx = idx;
+            updatePresentation();
+        }
+    }
+
+    function nextSlide() {
+        const slides = document.querySelectorAll('.slide');
+        if(currentSlideIdx < slides.length - 1) {
+            currentSlideIdx++;
+            updatePresentation();
+        }
+    }
+
+    function prevSlide() {
+        if(currentSlideIdx > 0) {
+            currentSlideIdx--;
+            updatePresentation();
+        }
+    }
+
+    // Nasłuchiwanie strzałek klawiatury
+    document.addEventListener('keydown', function(e) {
+        if(e.key === 'ArrowRight') nextSlide();
+        if(e.key === 'ArrowLeft') prevSlide();
+    });
+</script>
+    
+</body>
+</html>
